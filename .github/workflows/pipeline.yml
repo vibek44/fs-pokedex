@@ -10,9 +10,10 @@ jobs:
   hello_world_job:
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout Repository
+        run: actions/checkout@v4
       - name: Say hello
-        run: |
-          echo "Hello World!"
+        run: echo "Hello World!"
       - name: Run date
         run: |
           date
