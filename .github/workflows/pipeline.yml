@@ -1,3 +1,4 @@
+---
 name: Hello World!
 
 on:
@@ -12,3 +13,6 @@ jobs:
       - name: Say hello
         run: |
           echo "Hello World!"
+      - name: Run date
+        run: |
+          date
