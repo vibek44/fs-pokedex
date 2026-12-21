@@ -1,5 +1,5 @@
 ---
-name: Hello World!
+name: deployment_pipeline!
 
 on:
   push:
@@ -10,9 +10,11 @@ jobs:
   hello_world_job:
     runs-on: ubuntu-latest
     steps:
-      - name: Say hello
-        run: echo "Hello World!"
-      - name: Run date
-        run: date
-      - name: List files
-        run: ls -l
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - name: Install dependencies
+        run: npm install
+      - name: Check rules and styles
+        run: npm run eslint
