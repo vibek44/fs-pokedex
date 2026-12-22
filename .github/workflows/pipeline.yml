@@ -18,3 +18,7 @@ jobs:
         run: npm install
       - name: Check rules and styles
         run: npm run eslint
+      - name: run npm run test
+        run: npm run test
+      - name: run npm run build
+        run: npm run build
