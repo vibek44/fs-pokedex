@@ -23,3 +23,5 @@ jobs:
         run: npm run test
       - name: run npm run build
         run: npm run build
+      - name: Trigger deployment
+        run: curl ${{secrets.RENDER_DEPLOY_HOOK}}
