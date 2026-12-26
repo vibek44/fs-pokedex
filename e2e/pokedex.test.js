@@ -10,7 +10,7 @@ describe('Pokedex', () => {
   test('ivysaur page can be opened', async ({ page }) => {
     await page.goto('')
     await page.getByRole('link',{name:'ivysaur'}).click()
-    await expect(page).toHaveURL(/ivysaur/)
+    await expect(page).toHaveURL(/.*ivysaur/)
     await expect(page.getByText('chlorophyll',{exact:true})).toBeVisible()
  })
 
