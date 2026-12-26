@@ -14,7 +14,7 @@ describe('Pokedex', () => {
    await expect(page.getByText('chlorophyll')).toBeVisible()
  })
 
- test.only('venusaur page can be opened', async ({ page }) => {
+ test('venusaur page can be opened', async ({ page }) => {
   console.log(page)
   await page.goto('http://localhost:8080/pokemon/fearow')
  await expect(page.getByText('keen eye')).toBeVisible()
