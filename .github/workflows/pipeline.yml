@@ -7,10 +7,10 @@ on:
       - main
 
 jobs:
-  run-tests:
+  e2e-test:
     uses: ./.github/workflows/playwright.yml
 
-  ci_cd_pipeline:
+  lint_test_build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -28,7 +28,7 @@ jobs:
         run: npm run build
   deploy:
     runs-on: ubuntu-latest
-    needs: [run-tests,ci_cd_pipeline]
+    needs: [e2e-test,lint_test_build]
     steps:
       - name: Trigger deployment
         run: curl ${{secrets.RENDER_DEPLOY_HOOK}}
