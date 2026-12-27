@@ -27,7 +27,7 @@ jobs:
       - name: run npm run build
         run: npm run build
   deploy:
-    needs: run-tests
+    needs: [run-tests,ci_cd_pipeline]
     steps:
       - name: Trigger deployment
         run: curl ${{secrets.RENDER_DEPLOY_HOOK}}
