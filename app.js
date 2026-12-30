@@ -10,6 +10,10 @@ app.get('/health', (req, res) => {
   res.send('ok')
 })
 
+app.get('/check', (req, res) => {
+  res.send('hello there')
+})
+
 const start = async () => {
   await app.listen(PORT)
 
