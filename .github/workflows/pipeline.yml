@@ -3,8 +3,7 @@ name: deployment_pipeline!
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   pull_request:
     branches: [main]
     types: [opened, synchronize]
@@ -30,10 +29,17 @@ jobs:
         run: npm run test
       - name: run npm run build
         run: npm run build
+  tag_release: 
+    if: github.event_name == 'push'
+    needs: [e2e-test,lint_test_build]
+    permissions:
+      contents: write
+    uses: ./.github/workflows/versioning.yml
+   
   deploy:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     needs: [e2e-test,lint_test_build]
     steps:
-      - name: Trigger deployment
-        if: ${{github.event_name == 'push'}}
+      - name: Trigger deployment 
         run: curl ${{secrets.RENDER_DEPLOY_HOOK}}
